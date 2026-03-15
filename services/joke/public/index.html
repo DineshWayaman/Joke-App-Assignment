@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joke App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Joke App</h1>
+      <label for="typeSelect">Joke type</label>
+      <select id="typeSelect">
+        <option value="any">any</option>
+      </select>
+      <button id="fetchJokeBtn">Get Joke</button>
+
+      <section class="output">
+        <p id="setup"></p>
+        <p id="punchline"></p>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

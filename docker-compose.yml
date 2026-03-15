@@ -1,0 +1,128 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: co3404_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: jokes_db
+      MYSQL_USER: jokes_user
+      MYSQL_PASSWORD: jokes_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d
+    networks:
+      - app_net
+
+  joke:
+    build:
+      context: ./services/joke
+    container_name: co3404_joke
+    environment:
+      PORT: 3000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: jokes_user
+      DB_PASSWORD: jokes_password
+      DB_NAME: jokes_db
+      DB_MODE: MYSQL
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+    networks:
+      - app_net
+
+  submit:
+    build:
+      context: ./services/submit
+    container_name: co3404_submit
+    environment:
+      PORT: 3001
+      SUBMIT_MODE: queue
+      TYPES_SYNC_MODE: events
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: jokes_user
+      DB_PASSWORD: jokes_password
+      DB_NAME: jokes_db
+      AMQP_URL: amqp://rabbitmq:5672
+      SUBMIT_QUEUE: submit_queue
+      SUBMIT_TYPE_UPDATE_QUEUE: sub_type_update
+      TYPES_CACHE_FILE: /app/data/types-cache.json
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mysql
+      - joke
+      - rabbitmq
+    volumes:
+      - submit_types_cache:/app/data
+    networks:
+      - app_net
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: co3404_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - app_net
+
+  etl:
+    build:
+      context: ./services/etl
+    container_name: co3404_etl
+    environment:
+      PORT: 3002
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: jokes_user
+      DB_PASSWORD: jokes_password
+      DB_NAME: jokes_db
+      AMQP_URL: amqp://rabbitmq:5672
+      ETL_SOURCE_QUEUE: moderated_queue
+      PUBLISH_TYPE_UPDATES: "true"
+      SUBMIT_TYPE_UPDATE_QUEUE: sub_type_update
+      MODERATE_TYPE_UPDATE_QUEUE: mod_type_update
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mysql
+      - rabbitmq
+    networks:
+      - app_net
+
+  moderate:
+    build:
+      context: ./services/moderate
+    container_name: co3404_moderate
+    environment:
+      PORT: 3003
+      AMQP_URL: amqp://rabbitmq:5672
+      SUBMIT_QUEUE: submit_queue
+      MODERATED_QUEUE: moderated_queue
+      MODERATE_TYPE_UPDATE_QUEUE: mod_type_update
+      TYPES_CACHE_FILE: /app/data/types-cache.json
+    ports:
+      - "3003:3003"
+    depends_on:
+      - rabbitmq
+    volumes:
+      - moderate_types_cache:/app/data
+    networks:
+      - app_net
+
+networks:
+  app_net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  submit_types_cache:
+  moderate_types_cache:
+  rabbitmq_data:

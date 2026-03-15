@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moderate Jokes</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Moderate Jokes</h1>
+
+      <section class="auth-bar">
+        <h2>Moderator Authentication</h2>
+        <p id="authStatus">Checking authentication...</p>
+        <div class="auth-actions">
+          <a id="loginLink" href="/login">Login</a>
+          <a id="logoutLink" href="/logout">Logout</a>
+        </div>
+      </section>
+
+      <p id="status">Waiting for jokes...</p>
+
+      <label for="setup">Setup</label>
+      <textarea id="setup" rows="3"></textarea>
+
+      <label for="punchline">Punchline</label>
+      <textarea id="punchline" rows="3"></textarea>
+
+      <label for="typeSelect">Type</label>
+      <select id="typeSelect"></select>
+
+      <label for="typeInput">Or edit type</label>
+      <input id="typeInput" placeholder="Enter type override" />
+
+      <div class="actions">
+        <button id="approveBtn">Approve</button>
+        <button id="rejectBtn" class="secondary">Reject</button>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+# Dependencies
+**/node_modules/
+
+# Local runtime/state
+.local/
+.artifacts/
+services/*/data/*.json
+
+# Logs
+*.log
+*.out
+
+# Env/secrets
+.env
+**/.env
+
+# Terraform local artifacts
+**/.terraform/
+*.tfstate
+*.tfstate.*
+
+# TLS generated material
+gateway/kong/certs/*.key
+gateway/kong/certs/*.crt
+gateway/kong/certs/*.cnf
+gateway/kong/certs/kong.tls.yml
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

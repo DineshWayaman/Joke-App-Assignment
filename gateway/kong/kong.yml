@@ -1,0 +1,32 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: joke-service
+    url: http://joke:3000
+    routes:
+      - name: joke-route
+        paths:
+          - /joke-api
+        strip_path: true
+  - name: submit-service
+    url: http://submit:3001
+    routes:
+      - name: submit-route
+        paths:
+          - /submit-api
+        strip_path: true
+  - name: moderate-service
+    url: http://moderate:3003
+    routes:
+      - name: moderate-route
+        paths:
+          - /moderate-api
+        strip_path: true
+
+plugins:
+  - name: rate-limiting
+    service: joke-service
+    config:
+      minute: 10
+      policy: local

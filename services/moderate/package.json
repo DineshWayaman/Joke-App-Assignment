@@ -1,0 +1,15 @@
+{
+  "name": "moderate-service",
+  "version": "1.0.0",
+  "description": "CO3404 Moderate microservice",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.4",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-openid-connect": "^2.17.1"
+  }
+}

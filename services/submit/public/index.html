@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit Joke</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Submit Joke</h1>
+      <form id="jokeForm">
+        <label for="setup">Setup</label>
+        <input id="setup" name="setup" required />
+
+        <label for="punchline">Punchline</label>
+        <input id="punchline" name="punchline" required />
+
+        <label for="type">Choose existing type</label>
+        <select id="type" name="type">
+          <option value="">-- Select --</option>
+        </select>
+
+        <label for="newType">Or add new type</label>
+        <input id="newType" name="newType" placeholder="e.g. sports" />
+
+        <button type="submit">Submit</button>
+      </form>
+      <p id="status"></p>
+      <a href="/docs" target="_blank" rel="noreferrer">Open API Docs</a>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

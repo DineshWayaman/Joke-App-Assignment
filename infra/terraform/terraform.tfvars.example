@@ -1,0 +1,7 @@
+subscription_id   = "00000000-0000-0000-0000-000000000000"
+resource_group_name = "co3404-rg"
+location          = "uksouth"
+kong_vm_name      = "co3404-kong-vm"
+kong_vm_size      = "Standard_B1s"
+admin_username    = "azureuser"
+ssh_public_key    = "ssh-rsa AAAAB3NzaC1..."
